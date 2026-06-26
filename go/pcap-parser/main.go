@@ -9,6 +9,7 @@ package main
 
 import (
 	"encoding/json"
+	"flag"
 	"fmt"
 	"os"
 )
@@ -164,11 +165,29 @@ func (p *Parser) finalize(path string) Output {
 }
 
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: pcap-parser <file.pcap>")
+	var showVersion bool
+	flag.BoolVar(&showVersion, "version", false, "print version and exit")
+	flag.Usage = func() {
+		fmt.Fprintf(os.Stderr, "pcap-parser — offline 802.11 pcap frame extractor for wifistrike\n\n")
+		fmt.Fprintf(os.Stderr, "Usage: %s [flags] <file.pcap>\n\n", os.Args[0])
+		fmt.Fprintf(os.Stderr, "Flags:\n")
+		flag.PrintDefaults()
+		fmt.Fprintf(os.Stderr, "\nReads a .pcap/.pcapng file and emits a JSON document to stdout\n")
+		fmt.Fprintf(os.Stderr, "containing EAPOL frames, PMKID, WEP IVs, APs, and EAP exchanges.\n")
+	}
+	flag.Parse()
+
+	if showVersion {
+		fmt.Println("pcap-parser 1.0.0")
+		return
+	}
+
+	args := flag.Args()
+	if len(args) < 1 {
+		flag.Usage()
 		os.Exit(2)
 	}
-	path := os.Args[1]
+	path := args[0]
 
 	if _, err := os.Stat(path); err != nil {
 		fmt.Fprintf(os.Stderr, "cannot stat %s: %v\n", path, err)
