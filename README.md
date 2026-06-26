@@ -67,8 +67,8 @@ Python 3.8+. No third-party packages required — uses only the standard library
 git clone https://github.com/ThelzenGroup/wifistrike.git
 cd wifistrike
 
-# Build the Go pcap parser
-go build -o go/pcap-parser/pcap-parser ./go/pcap-parser/
+# Build the Go pcap parser (run from inside the module directory)
+cd go/pcap-parser && go build -o pcap-parser . && cd ../..
 
 # Optionally symlink for system-wide access
 sudo ln -s "$(pwd)/wifistrike.py" /usr/local/bin/wifistrike
