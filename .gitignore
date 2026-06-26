@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Go build artifacts
+go/pcap-parser/pcap-parser
+go/pcap-parser/pcap-parser.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Distribution archives
+wifistrike.zip
+*.zip
+*.tar.gz
+
+# Test captures and wordlists (never commit real capture data)
+*.pcap
+*.pcapng
+*.cap
+*.hccapx
+*.22000
+*.hash
+wordlists/
+*.lst
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
